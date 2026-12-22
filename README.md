@@ -171,11 +171,12 @@ These deps come from the `custom.regex` manager, not `github-actions`, so the Gi
 Actions package rules do not apply to them: no `renovate/github-action` label and no
 `chore(actions):` prefix.
 
-Grouping is narrower than extraction. The **development tools** group matches
-`.github/workflows/*.y[a]ml` and `action.y[a]ml` only, so those pins share a PR with the
-Makefile ones; a pin in a Gitea/Forgejo workflow or a `workflow-templates/` file is still
-extracted and updated, just in its own PR. Add the paths to `matchFileNames` if a repo
-ever needs them grouped. A pin of a tool that has a [tool group](#tool-groups), such as
+Grouping is narrower than extraction. Of these files, the **development tools** group
+matches `.github/workflows/*.y[a]ml` and `action.y[a]ml` only, so those pins share a PR
+with the Makefile ones; a pin in a Gitea/Forgejo workflow or a `workflow-templates/` file
+is still extracted and updated, just in its own PR. Add the paths to `matchFileNames` if a
+repo ever needs them grouped. The group also matches `tools.sha256`, so a digest that a
+repo's own regex manager reads there moves in the same PR as the version it belongs to. A pin of a tool that has a [tool group](#tool-groups), such as
 the goreleaser, golangci-lint and staticcheck examples above, goes to that group
 instead, so it moves together with the tool's hook, Action and mise pin.
 
@@ -221,7 +222,7 @@ name, so a shared group could hide a runtime update behind the dev-deps prefix:
 | Group name | Match criteria |
 |------------|----------------|
 | devDependencies (non-major) | `matchDepTypes: ["devDependencies"]`, minor/patch only |
-| development tools | `matchFileNames`: `**/Makefile`, `**/*.mk`, `**/.github/workflows/*.y[a]ml`, `**/action.y[a]ml`; custom.regex manager |
+| development tools | `matchFileNames`: `**/Makefile`, `**/*.mk`, `**/.github/workflows/*.y[a]ml`, `**/action.y[a]ml`, `**/tools.sha256`; custom.regex manager |
 | eslint | Package names matching `/eslint/` |
 | illuminate | Package names matching `/illuminate/` |
 | phpstan | Package names matching `/phpstan/` or `/larastan/` |
