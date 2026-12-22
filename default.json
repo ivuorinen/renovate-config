@@ -310,7 +310,9 @@
         "preset in 'extends': those deps come from the custom.regex manager, not the ",
         "github-actions one, so the actions rules above never match them. Narrower than the ",
         "preset extracts, on purpose: it also reads Gitea/Forgejo workflows and ",
-        "workflow-templates, which no repo here uses. Those still update, just ungrouped."
+        "workflow-templates, which no repo here uses. Those still update, just ungrouped. ",
+        "A tools.sha256 holds the digests of the archives an action.yml pins the versions of, ",
+        "so both have to change in one PR: an install with only one of them updated fails."
       ],
       "groupName": "development tools",
       "matchFileNames": [
@@ -319,7 +321,8 @@
         "**/.github/workflows/*.yml",
         "**/.github/workflows/*.yaml",
         "**/action.yml",
-        "**/action.yaml"
+        "**/action.yaml",
+        "**/tools.sha256"
       ],
       "matchManagers": [
         "custom.regex"
