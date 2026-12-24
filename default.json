@@ -42,11 +42,13 @@
       "versioningTemplate": "{{#if versioning}}{{{versioning}}}{{else}}semver-coerced{{/if}}"
     }
   ],
-  "dependencyDashboardLabels": [
-    "no-stale"
-  ],
-  "dependencyDashboardOSVVulnerabilitySummary": "unresolved",
-  "dependencyDashboardTitle": "Renovate Dashboard 🤖",
+  "dependencyDashboard": {
+    "labels": [
+      "no-stale"
+    ],
+    "osvVulnerabilitySummary": "unresolved",
+    "title": "Renovate Dashboard 🤖"
+  },
   "description": "Renovate config for projects ivuorinen manages",
   "digest": {
     "enabled": false

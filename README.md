@@ -45,9 +45,9 @@ This preset inherits from the following built-in Renovate presets:
 | `automergeStrategy` | `squash` | Squash-merge automerged PRs |
 | `commitMessageAction` | `update` | Use "update" as the commit action verb |
 | `commitMessageExtra` | `({{currentVersion}} → {{newVersion}})` | Show version range in commits; renders short SHAs (`currentDigestShort → newDigestShort`) for digest updates instead of an empty range |
-| `dependencyDashboardLabels` | `["no-stale"]` | Prevent stale-bot from closing the dashboard |
-| `dependencyDashboardOSVVulnerabilitySummary` | `unresolved` | Show unresolved OSV vulnerabilities |
-| `dependencyDashboardTitle` | `Renovate Dashboard 🤖` | Custom dashboard issue title |
+| `dependencyDashboard.labels` | `["no-stale"]` | Prevent stale-bot from closing the dashboard |
+| `dependencyDashboard.osvVulnerabilitySummary` | `unresolved` | Show unresolved OSV vulnerabilities |
+| `dependencyDashboard.title` | `Renovate Dashboard 🤖` | Custom dashboard issue title |
 | `minimumReleaseAge` | `3 days` | Hold every ecosystem's updates for 3 days so malware scanners and unpublish windows can catch up. Exempted for `git-submodules` (see below) and for `@ivuorinen/*` |
 | `prHourlyLimit` | `5` | Max 5 PRs created per hour |
 | `reviewersFromCodeOwners` | `true` | Request reviews from CODEOWNERS |
