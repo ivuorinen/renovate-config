@@ -137,7 +137,7 @@
         "Give NuGet back its manager default, which :preserveSemverRanges overrides with ",
         "'replace'. NuGet reads a bare version such as 10.0.9 as '10.0.9 or newer', and ",
         "'replace' only acts on a release outside the current range. No newer release ever ",
-        "is, so without this rule Renovate proposes no NuGet package update at all."
+        "is, so without this rule Renovate never updates a bare version."
       ],
       "matchManagers": [
         "nuget"
