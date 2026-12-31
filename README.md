@@ -379,6 +379,7 @@ Lock file maintenance after dependency updates:
 | `digest.enabled` | `false` | Digest-only updates disabled globally (re-enabled for all GitHub Actions via a package rule) |
 | `git-submodules.enabled` | `true` | Track git submodule updates |
 | `git-submodules` release-age exemption | `minimumReleaseAge: null` | The `git-refs` datasource returns no `releaseTimestamp`, and `minimumReleaseAgeBehaviour` defaults to `timestamp-required` — without this exemption every submodule update would sit "pending" forever and no branch would ever be created. Every other datasource keeps the fail-closed 3-day hold |
+| `nuget` range strategy | `rangeStrategy: "bump"` | NuGet reads a bare version such as `10.0.9` as "10.0.9 or newer". The `replace` strategy from `:preserveSemverRanges` only acts on a release outside the current range, so without this rule a bare version would never be updated |
 | `pre-commit.enabled` | `true` | Update pre-commit hook versions |
 | `ignorePaths` | `config:recommended` defaults (`node_modules`, `vendor`, `test(s)`, `examples`, fixtures) plus `**/*.sops.*`, `**/.archive/**`, `**/testdata/**` | Skip vendored, encrypted, archived, and test fixture files. The standard defaults are re-listed because `ignorePaths` is non-mergeable — a custom value replaces them |
 
